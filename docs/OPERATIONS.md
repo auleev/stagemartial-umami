@@ -62,14 +62,14 @@ Fichiers/surcouches locales à préserver au rebase :
 
 Tester (`pnpm test`, `pnpm build`) avant de pousser.
 
-## 5. Rapport « Stages »
+## 5. Rapports « Stages » et « Pilotage »
 
-Ajouté au menu **Behavior → Stages** de chaque website. Il agrège, sur la période
-sélectionnée :
-- les **vues** et **visiteurs uniques** des pages `/stage/*` ;
-- les **clics CTA** (`stage_click`, émis par StageMartial avec `stage_id` et
-  `channel` : `phone`/`external`) ;
-- le **taux de clic CTA** par fiche.
+- **Pilotage** (menu Traffic → Pilotage) : KPI globaux + conversion, disciplines/régions,
+  top stages, recherches (dont sans résultat), alertes, référents, événements, versions livrées.
+- **Stages** (menu Behavior → Stages) : vues/visiteurs des pages `/stage/*`, clics CTA
+  (`stage_click`, `phone`/`external`), taux de clic par fiche.
+- Documentation complète (événements, propriétés, décisions, plan Flutter) :
+  [`docs/ANALYTICS.md`](./ANALYTICS.md).
 
 API associée : `GET /api/websites/:websiteId/stages` (mêmes filtres de date/permissions
 que les autres endpoints du dashboard ; requête bornée à 200 fiches).

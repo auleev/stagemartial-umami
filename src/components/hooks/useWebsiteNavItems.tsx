@@ -48,6 +48,12 @@ export function useWebsiteNavItems(websiteId: string) {
           path: renderPath(''),
         },
         {
+          id: 'pilotage',
+          label: 'Pilotage',
+          icon: <Gauge />,
+          path: renderPath('/pilotage'),
+        },
+        {
           id: 'events',
           label: t(labels.events),
           icon: <Lightning />,

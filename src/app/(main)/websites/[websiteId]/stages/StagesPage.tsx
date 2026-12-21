@@ -6,6 +6,7 @@ import Link from '@/components/common/Link';
 import { LoadingPanel } from '@/components/common/LoadingPanel';
 import { Panel } from '@/components/common/Panel';
 import { useStageMartialStatsQuery } from '@/components/hooks';
+import { DownloadButton } from '@/components/input/DownloadButton';
 import { MetricCard } from '@/components/metrics/MetricCard';
 import { MetricsBar } from '@/components/metrics/MetricsBar';
 import { formatLongNumber } from '@/lib/format';
@@ -92,6 +93,19 @@ export function StagesPage({ websiteId }: { websiteId: string }) {
         title="Stages les plus consultés"
         description="Pages /stage/*, clics sur les boutons d'inscription (événement Umami stage_click) et taux de clic."
         allowFullscreen
+        toolbar={
+          <DownloadButton
+            filename="stagemartial-stages"
+            data={rows.map(r => ({
+              stage: r.label,
+              slug: r.slug,
+              views: r.views,
+              visitors: r.visitors,
+              clicks: r.clicks,
+              ctr: Number(r.ctr.toFixed(1)),
+            }))}
+          />
+        }
       >
         <LoadingPanel
           data={rows}
