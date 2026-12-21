@@ -2,7 +2,7 @@
 
 > **Objectif** : documenter ce qui est mesuré, où le lire dans Umami, comment s'en servir pour décider, et le plan de mesure de l'app Flutter.
 > **Instance** : `https://analytics.stagemartial.com` — website `805ff93f-a7dc-4702-9cde-252966847b19`.
-> **Dernière mise à jour** : 2026-12-21.
+> **Dernière mise à jour** : 2026-12-21 (événements espace organisateur Flutter).
 > Exploitation technique : `docs/OPERATIONS.md`.
 
 ## 1. Chaîne de mesure
@@ -84,10 +84,20 @@ L'app compagnon est compilée (pas de hot-patch) ; tout changement d'événement
 - `discipline_view` : `{ discipline, name }` ;
 - `deep_link_open` : `{ path }` ;
 - `publish_cta` : `{ path }` ;
-- `explore_filter` : `{ discipline?, period }`.
+- `explore_filter` : `{ discipline?, period }` ;
+- **organisateur** (tous avec `role: organizer`, sans PII, écrans `/app/...` virtuels) :
+  - `organizer_signup` / `organizer_login` : à la création de compte / connexion réussie ;
+  - `org_created` : `{ credits_granted, joined_network }` après `create_organization` ;
+  - `poster_import_started` : `{ source: 'camera' | 'gallery' | 'text' }` ;
+  - `poster_extracted` : `{ source, confidence, has_poster }` (score factuel 0–100) ;
+  - `poster_import_failed` : `{ source, error_code, status }` (ex. `rate_limited`, `no_extraction`, `override_blocked`) ;
+  - `stage_saved` : `{ mode: 'create' | 'edit', event_type }` ;
+  - `stage_published` : `{ result: 'published' | 'pending' }` (statut réel relu en base) ;
+  - `stage_cancelled` : annulation avec motif ;
+  - `pack_viewed` : `{ source: 'credits_screen' | 'tarifs_web' | 'ai_blocked' }`.
 
-**Version livrée** : `app_version = version+build` (`PackageInfo`), ex. `1.0.0+1` ;
-visible dans **Publier** et dans **Pilotage → Versions livrées** pour les événements `stage_view`.
+**Version livrée** : `app_version = version+build` (`PackageInfo`), ex. `1.1.0+2` ;
+visible dans **Publier**, **Mon compte** et dans **Pilotage → Versions livrées** pour les événements `stage_view`.
 
 ## 6. RGPD
 
@@ -99,4 +109,4 @@ Mesure d'audience sans cookie ni donnée personnelle. Les événements ne contie
 |---|---|---|
 | Site StageMartial | `1.0.1` (+ suffixe build Vite, ex. `1.0.1+abc1234`) | pied de page / `AppVersion`, événements `app_version` |
 | Umami fork | `3.5.0` | `package.json`, dashboard |
-| App Flutter | `1.0.0+1` (`package.json`/pubspec, `PackageInfo`) | onglet Publier, événements `app_version` (`platform=flutter`) |
+| App Flutter | `1.1.0+2` (`pubspec.yaml`, `PackageInfo`) | onglet Publier / Mon compte, événements `app_version` (`platform=flutter`), dont parcours organisateur (`role=organizer`) |
