@@ -78,12 +78,13 @@ L'app compagnon est compilée (pas de hot-patch) ; tout changement d'événement
 - `app_open` au démarrage (bootstrap) ;
 - `screen_view` (pageview sans `name`) : `/app/agenda`, `/app/explorer`, `/app/disciplines`, `/app/favorites`, `/app/publish` ;
 - `stage_view` (1×/session/app) : `{ stage_id, discipline?, region? }` ;
-- `stage_click` : `{ stage_id, channel: 'external' | 'share' | 'calendar' | 'itinerary', discipline?, region? }` ;
+- `stage_click` : `{ stage_id, channel: 'external' | 'share' | 'calendar' | 'itinerary' | 'ics' | 'alert' | 'organizer', discipline?, region? }` ;
 - `favorite_add` / `favorite_remove` : `{ stage_id, discipline?, region? }` ;
 - `search` : `{ query, results_count, discipline?, period, near_me, free_only }` (debounce 350 ms) ;
 - `discipline_view` : `{ discipline, name }` ;
 - `deep_link_open` : `{ path }` ;
-- `publish_cta` : `{ path }`.
+- `publish_cta` : `{ path }` ;
+- `explore_filter` : `{ discipline?, period }`.
 
 **Version livrée** : `app_version = version+build` (`PackageInfo`), ex. `1.0.0+1` ;
 visible dans **Publier** et dans **Pilotage → Versions livrées** pour les événements `stage_view`.
