@@ -13,7 +13,7 @@ import {
   UserPlus,
   Video,
 } from '@/components/icons';
-import { Funnel, Gauge, Lightning, Magnet, Money, Network, Path, Target } from '@/components/svg';
+import { Funnel, Gauge, Lightning, Location, Magnet, Money, Network, Path, Target } from '@/components/svg';
 import { useConfig } from './useConfig';
 import { useMessages } from './useMessages';
 import { useNavigation } from './useNavigation';
@@ -92,6 +92,12 @@ export function useWebsiteNavItems(websiteId: string) {
           label: t(labels.goals),
           icon: <Target />,
           path: renderPath('/goals'),
+        },
+        {
+          id: 'stages',
+          label: 'Stages',
+          icon: <Location />,
+          path: renderPath('/stages'),
         },
         {
           id: 'funnel',

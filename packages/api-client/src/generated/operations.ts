@@ -1426,6 +1426,48 @@ export const operations = {
     queryParams: [],
     hasBody: false,
   },
+  getStageMartialStats: {
+    operationId: 'getStageMartialStats',
+    method: 'get',
+    path: '/api/websites/{websiteId}/stages',
+    pathParams: ['websiteId'],
+    queryParams: [
+      'startAt',
+      'endAt',
+      'startDate',
+      'endDate',
+      'timezone',
+      'unit',
+      'compare',
+      'period',
+      'path',
+      'referrer',
+      'title',
+      'query',
+      'os',
+      'browser',
+      'device',
+      'country',
+      'region',
+      'city',
+      'tag',
+      'hostname',
+      'distinctId',
+      'language',
+      'event',
+      'utmSource',
+      'utmMedium',
+      'utmCampaign',
+      'utmContent',
+      'utmTerm',
+      'segment',
+      'cohort',
+      'eventType',
+      'excludeBounce',
+      'match',
+    ],
+    hasBody: false,
+  },
   getSubscription: {
     operationId: 'getSubscription',
     method: 'get',
@@ -4230,6 +4272,18 @@ export abstract class GeneratedUmamiClient {
     options?: RequestOptions,
   ): Promise<OperationOutput<'getShareBySlug'>> {
     return this.execute('getShareBySlug', input, options);
+  }
+
+  /**
+   * Get StageMartial stage-level stats
+   * Aggregates pageviews and stage_click events by /stage/* URL for the selected period and filters.
+   * `GET /api/websites/{websiteId}/stages`
+   */
+  getStageMartialStats(
+    input: OperationInput<'getStageMartialStats'>,
+    options?: RequestOptions,
+  ): Promise<OperationOutput<'getStageMartialStats'>> {
+    return this.execute('getStageMartialStats', input, options);
   }
 
   /**

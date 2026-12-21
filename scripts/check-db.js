@@ -70,16 +70,27 @@ async function checkDatabaseVersion() {
 }
 
 async function applyMigration() {
-  if (!process.env.SKIP_DB_MIGRATION) {
-    const directUrl = process.env.DIRECT_DATABASE_URL || process.env.DATABASE_URL;
-    console.log(
-      execSync('prisma migrate deploy', {
-        env: { ...process.env, DATABASE_URL: directUrl },
-      }).toString(),
-    );
-
-    success('Database is up to date.');
+  if (process.env.SKIP_DB_MIGRATION) {
+    return;
   }
+
+  // Un build Vercel ne doit pas migrer la production par accident : les
+  // migrations restent une opération explicite (sauvegarde d'abord).
+  if (process.env.VERCEL && process.env.RUN_DB_MIGRATIONS !== '1') {
+    console.log(
+      'Vercel build : prisma migrate deploy ignoré (définir RUN_DB_MIGRATIONS=1 pour migrer).',
+    );
+    return;
+  }
+
+  const directUrl = process.env.DIRECT_DATABASE_URL || process.env.DATABASE_URL;
+  console.log(
+    execSync('prisma migrate deploy', {
+      env: { ...process.env, DATABASE_URL: directUrl },
+    }).toString(),
+  );
+
+  success('Database is up to date.');
 }
 
 (async () => {
