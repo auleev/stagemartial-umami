@@ -61,23 +61,32 @@ Les boutons **Exporter CSV** (icône téléchargement) sont présents sur les ta
 | Les clubs sont-ils réceptifs ? | `invite_club_open`, `claim_request_open` | volume → prioriser la prospection |
 | Une release régresse-t-elle ? | Versions livrées + Compare | chute de CTR sur nouvelle version → vérifier fiche/CTA |
 
-## 5. App Flutter (plan de mesure — prochaine étape)
+## 5. App Flutter (implémenté)
 
-L'app compagnon est compilée (pas de hot-patch) ; les événements doivent être figés avant build.
+L'app compagnon est compilée (pas de hot-patch) ; tout changement d'événement doit être validé avant build.
 
-Événements prévus (mêmes noms et propriétés que le web pour permettre la comparaison) :
-- `app_open` : `{ platform: 'flutter', app_version, os_version? }` ;
-- `stage_view` : `{ stage_id, discipline, region, platform: 'flutter', app_version }` ;
-- `stage_click` : `{ stage_id, channel: 'phone' | 'external', discipline, region, platform: 'flutter', app_version }` ;
-- `search` : `{ query, results_count, platform: 'flutter', app_version }` ;
-- `favorite_add` : `{ stage_id, platform: 'flutter', app_version }`.
+**Transport** : `lib/services/analytics_service.dart` envoie en best-effort
+(`POST https://analytics.stagemartial.com/api/send`, timeout 5 s, erreurs avalées) :
+- `website: 805ff93f-a7dc-4702-9cde-252966847b19`, `hostname: app.stagemartial.com`,
+  `url`/`screen` virtuels `/app/...`, `tag: flutter`, `id` = identifiant d'installation
+  anonyme (UUID local `SharedPreferences`), `language: fr` ;
+- chaque événement porte `data: { platform: 'flutter', app_version, os, ... }` ;
+- **opt-out** : interrupteur « Statistiques anonymes » dans l'onglet **Publier** (`analytics_enabled`) ;
+- aucune donnée personnelle, aucune position, aucun contenu utilisateur.
 
-À définir avant implémentation :
-1. transport : appels directs à l'API Umami (`POST /api/send` avec `website_id`, `url_path` virtuel `/app/...`, `user_agent`) ou tracker embarqué ;
-2. `distinct_id` anonyme local (rotation/non persistant) et respect du refus de mesure ;
-3. propriété `platform = flutter` et `app_version` injectées partout + version livrée de l'app ;
-4. parcours de validation : événements visibles dans Umami avant publication sur les stores ;
-5. RGPD : pas de contenu utilisateur, pas d'identifiant personnel, pas de position précise.
+**Événements émis** :
+- `app_open` au démarrage (bootstrap) ;
+- `screen_view` (pageview sans `name`) : `/app/agenda`, `/app/explorer`, `/app/disciplines`, `/app/favorites`, `/app/publish` ;
+- `stage_view` (1×/session/app) : `{ stage_id, discipline?, region? }` ;
+- `stage_click` : `{ stage_id, channel: 'external' | 'share' | 'calendar' | 'itinerary', discipline?, region? }` ;
+- `favorite_add` / `favorite_remove` : `{ stage_id, discipline?, region? }` ;
+- `search` : `{ query, results_count, discipline?, period, near_me, free_only }` (debounce 350 ms) ;
+- `discipline_view` : `{ discipline, name }` ;
+- `deep_link_open` : `{ path }` ;
+- `publish_cta` : `{ path }`.
+
+**Version livrée** : `app_version = version+build` (`PackageInfo`), ex. `1.0.0+1` ;
+visible dans **Publier** et dans **Pilotage → Versions livrées** pour les événements `stage_view`.
 
 ## 6. RGPD
 
@@ -89,4 +98,4 @@ Mesure d'audience sans cookie ni donnée personnelle. Les événements ne contie
 |---|---|---|
 | Site StageMartial | `1.0.1` (+ suffixe build Vite, ex. `1.0.1+abc1234`) | pied de page / `AppVersion`, événements `app_version` |
 | Umami fork | `3.5.0` | `package.json`, dashboard |
-| App Flutter | à renseigner au prochain build | événements `app_version` (à venir) |
+| App Flutter | `1.0.0+1` (`package.json`/pubspec, `PackageInfo`) | onglet Publier, événements `app_version` (`platform=flutter`) |
