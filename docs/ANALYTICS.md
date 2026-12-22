@@ -96,7 +96,7 @@ L'app compagnon est compilée (pas de hot-patch) ; tout changement d'événement
   - `stage_cancelled` : annulation avec motif ;
   - `pack_viewed` : `{ source: 'credits_screen' | 'tarifs_web' | 'ai_blocked' }`.
 
-**Version livrée** : `app_version = version+build` (`PackageInfo`), ex. `1.1.0+2` ;
+**Version livrée** : `app_version = version+build` (`PackageInfo`), ex. `1.1.1+3` ;
 visible dans **Publier**, **Mon compte** et dans **Pilotage → Versions livrées** pour les événements `stage_view`.
 
 ## 6. RGPD
@@ -109,4 +109,4 @@ Mesure d'audience sans cookie ni donnée personnelle. Les événements ne contie
 |---|---|---|
 | Site StageMartial | `1.0.1` (+ suffixe build Vite, ex. `1.0.1+abc1234`) | pied de page / `AppVersion`, événements `app_version` |
 | Umami fork | `3.5.0` | `package.json`, dashboard |
-| App Flutter | `1.1.0+2` (`pubspec.yaml`, `PackageInfo`) | onglet Publier / Mon compte, événements `app_version` (`platform=flutter`), dont parcours organisateur (`role=organizer`) |
+| App Flutter | `1.1.1+3` (`pubspec.yaml`, `PackageInfo`) | onglet Publier / Mon compte, événements `app_version` (`platform=flutter`), dont parcours organisateur (`role=organizer`) |
