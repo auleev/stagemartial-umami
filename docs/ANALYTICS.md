@@ -78,7 +78,7 @@ L'app compagnon est compilée (pas de hot-patch) ; tout changement d'événement
 - `app_open` au démarrage (bootstrap) ;
 - `screen_view` (pageview sans `name`) : `/app/agenda`, `/app/explorer`, `/app/disciplines`, `/app/favorites`, `/app/publish` ;
 - `stage_view` (1×/session/app) : `{ stage_id, discipline?, region? }` ;
-- `stage_click` : `{ stage_id, channel: 'external' | 'share' | 'calendar' | 'itinerary' | 'ics' | 'alert' | 'organizer', discipline?, region? }` ;
+- `stage_click` : `{ stage_id, channel: 'external' | 'share' | 'calendar' | 'itinerary' | 'ics' | 'alert' | 'organizer' | 'poster_zoom' | 'breadcrumb_discipline' | 'breadcrumb_region', discipline?, region? }` ;
 - `favorite_add` / `favorite_remove` : `{ stage_id, discipline?, region? }` ;
 - `search` : `{ query, results_count, discipline?, period, near_me, free_only }` (debounce 350 ms) ;
 - `discipline_view` : `{ discipline, name }` ;
@@ -96,7 +96,7 @@ L'app compagnon est compilée (pas de hot-patch) ; tout changement d'événement
   - `stage_cancelled` : annulation avec motif ;
   - `pack_viewed` : `{ source: 'credits_screen' | 'tarifs_web' | 'ai_blocked' }`.
 
-**Version livrée** : `app_version = version+build` (`PackageInfo`), ex. `1.1.1+3` ;
+**Version livrée** : `app_version = version+build` (`PackageInfo`), ex. `1.1.2+4` ;
 visible dans **Publier**, **Mon compte** et dans **Pilotage → Versions livrées** pour les événements `stage_view`.
 
 ## 6. RGPD
@@ -109,4 +109,4 @@ Mesure d'audience sans cookie ni donnée personnelle. Les événements ne contie
 |---|---|---|
 | Site StageMartial | `1.0.1` (+ suffixe build Vite, ex. `1.0.1+abc1234`) | pied de page / `AppVersion`, événements `app_version` |
 | Umami fork | `3.5.0` | `package.json`, dashboard |
-| App Flutter | `1.1.1+3` (`pubspec.yaml`, `PackageInfo`) | onglet Publier / Mon compte, événements `app_version` (`platform=flutter`), dont parcours organisateur (`role=organizer`) |
+| App Flutter | `1.1.2+4` (`pubspec.yaml`, `PackageInfo`) | onglet Publier / Mon compte, événements `app_version` (`platform=flutter`), dont parcours organisateur (`role=organizer`) |
