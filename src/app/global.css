@@ -7,7 +7,7 @@
 [data-theme="light"],
 [data-theme="dark"],
 .dark {
-  --zen-primary: oklch(62.3% 0.214 259.815);
+  --zen-primary: oklch(65.4% 0.161 40.7);
   --zen-primary-fg: oklch(98.5% 0 0);
 }
 
