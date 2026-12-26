@@ -56,7 +56,9 @@ Fichiers/surcouches locales à préserver au rebase :
 - `src/app/api/websites/[websiteId]/stages/route.ts`
 - `src/components/hooks/queries/useStageMartialStatsQuery.ts`
 - `src/app/(main)/websites/[websiteId]/stages/{page.tsx,StagesPage.tsx}`
-- `src/components/hooks/useWebsiteNavItems.tsx` (entrée « Stages »)
+- `src/app/(main)/websites/[websiteId]/pilotage/page.tsx`
+- `src/components/hooks/useWebsiteNavItems.tsx` (entrées « Stages » et « Pilotage »)
+- `src/lib/stagemartial.ts` (ID autorisé pour ces rapports)
 - `src/components/hooks/index.ts` (export du hook)
 - `scripts/check-db.js` (garde migrations Vercel), `vercel.json`, `docs/OPERATIONS.md`
 
@@ -64,6 +66,9 @@ Tester (`pnpm test`, `pnpm build`) avant de pousser.
 
 ## 5. Rapports « Stages » et « Pilotage »
 
+- Les menus et pages « Stages » et « Pilotage » sont réservés au website StageMartial dont
+  l'ID est défini dans `src/lib/stagemartial.ts`. Si ce website est recréé avec un nouvel ID,
+  mettre à jour cette constante.
 - **Pilotage** (menu Traffic → Pilotage) : KPI globaux + conversion, disciplines/régions,
   top stages, recherches (dont sans résultat), alertes, référents, événements, versions livrées.
 - **Stages** (menu Behavior → Stages) : vues/visiteurs des pages `/stage/*`, clics CTA

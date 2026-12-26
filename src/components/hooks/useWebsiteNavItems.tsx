@@ -14,6 +14,7 @@ import {
   Video,
 } from '@/components/icons';
 import { Funnel, Gauge, Lightning, Location, Magnet, Money, Network, Path, Target } from '@/components/svg';
+import { isStageMartialWebsite } from '@/lib/stagemartial';
 import { useConfig } from './useConfig';
 import { useMessages } from './useMessages';
 import { useNavigation } from './useNavigation';
@@ -47,12 +48,16 @@ export function useWebsiteNavItems(websiteId: string) {
           icon: <Eye />,
           path: renderPath(''),
         },
-        {
-          id: 'pilotage',
-          label: 'Pilotage',
-          icon: <Gauge />,
-          path: renderPath('/pilotage'),
-        },
+        ...(isStageMartialWebsite(websiteId)
+          ? [
+              {
+                id: 'pilotage',
+                label: 'Pilotage',
+                icon: <Gauge />,
+                path: renderPath('/pilotage'),
+              },
+            ]
+          : []),
         {
           id: 'events',
           label: t(labels.events),
@@ -99,12 +104,16 @@ export function useWebsiteNavItems(websiteId: string) {
           icon: <Target />,
           path: renderPath('/goals'),
         },
-        {
-          id: 'stages',
-          label: 'Stages',
-          icon: <Location />,
-          path: renderPath('/stages'),
-        },
+        ...(isStageMartialWebsite(websiteId)
+          ? [
+              {
+                id: 'stages',
+                label: 'Stages',
+                icon: <Location />,
+                path: renderPath('/stages'),
+              },
+            ]
+          : []),
         {
           id: 'funnel',
           label: t(labels.funnels),
